@@ -1,0 +1,13 @@
+{
+  "name": "swayatta-insta-carousel",
+  "description": "Marathi Instagram carousels for @swayatta.maharashtra with the Hutatma Smarak badge, in dark (black-saffron) or light (cream-saffron) theme.",
+  "version": "1.0.0",
+  "author": {
+    "name": "shyvijay",
+    "url": "https://github.com/shyvijay"
+  },
+  "homepage": "https://github.com/shyvijay/swayatta-insta-carousel",
+  "repository": "https://github.com/shyvijay/swayatta-insta-carousel",
+  "license": "MIT",
+  "keywords": ["instagram", "carousel", "marathi", "maharashtra", "design"]
+}

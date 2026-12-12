@@ -1,0 +1,15 @@
+{
+  "name": "swayatta-insta-carousel",
+  "owner": {
+    "name": "shyvijay",
+    "url": "https://github.com/shyvijay"
+  },
+  "plugins": [
+    {
+      "name": "swayatta-insta-carousel",
+      "source": "./",
+      "description": "Marathi Instagram carousels for @swayatta.maharashtra with the Hutatma Smarak badge, in dark or light theme.",
+      "version": "1.0.0"
+    }
+  ]
+}
