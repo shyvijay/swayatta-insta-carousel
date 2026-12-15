@@ -40,7 +40,7 @@ Upload the `skills/swayatta-insta-carousel` folder through the Skills API and at
 ## Checking it works
 
 Ask Claude something like *"Make an Instagram carousel for swayatta.maharashtra about Marathi speakers in Belagavi"*.
-It should first ask you to pick **डार्क** or **लाइट**, then build 1080×1350 slides with the हुतात्मा स्मारक badge.
+It should first ask you to pick a theme, then build 1080×1350 slides with the हुतात्मा स्मारक badge.
 
 ## Troubleshooting
 
@@ -48,5 +48,5 @@ It should first ask you to pick **डार्क** or **लाइट**, then bu
 |---|---|
 | Claude doesn't use the skill | Mention "carousel" and "swayatta" in the request, or check the skill is enabled in Settings. |
 | Slides come out as plain HTML instead of an editable canvas | The Design artifact type isn't available in that app/plan; the HTML slides can still be screenshotted at 1080×1350. |
-| Marathi text shows boxes | The Khand/Mukta Google Fonts couldn't load; check your network or open the slide in a browser. |
+| Marathi text shows boxes | The Khand/Mukta/Kalam Google Fonts couldn't load; check your network or open the slide in a browser. |
 | Numbers look wrong | The skill never invents figures; check the `[भरा]` placeholders and the flagged values in Claude's reply. |

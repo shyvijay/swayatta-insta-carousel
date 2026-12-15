@@ -1,6 +1,6 @@
 ---
 name: "swayatta-insta-carousel"
-description: "Make an Instagram carousel for @swayatta.maharashtra (Marathi) with the हुतात्मा स्मारक badge logo, in the page's dark (black-saffron) or light (cream-saffron) theme, from data, a file or a topic the user gives."
+description: "Make an Instagram carousel for @swayatta.maharashtra (Marathi) with the हुतात्मा स्मारक badge logo, from data, a file or a topic the user gives. Nine themes: two plain (dark saffron, light cream) and seven with graphics (Warli, Warli village, Sahyadri fort, pop megaphone, paper collage, lime grid, airmail postcard)."
 ---
 
 # स्वायत्त महाराष्ट्र – Instagram carousel
@@ -11,17 +11,21 @@ Reply to the user in Marathi. All slide copy is in Marathi with Devanagari numer
 
 ## Workflow
 
-0. **Ask the theme first.** Before any research or building, ask the user (in Marathi, with AskUserQuestion when available) which theme they want: **डार्क (काळा-भगवा)** — the page's usual look — or **लाइट (क्रीम-भगवा)**. If they already named one, or nobody is there to answer, use dark and say so in the reply. The whole carousel uses one theme; never mix.
+0. **Ask the theme first.** Before any research or building, ask the user (in Marathi, with AskUserQuestion when available) which theme they want. If they already named one, or nobody is there to answer, use that one or डार्क, and say so in the reply. The whole carousel uses one theme; never mix.
+   - **साधे (plain):** डार्क (काळा-भगवा, the page's usual look), लाइट (क्रीम-भगवा).
+   - **ग्राफिक (with illustrations):** वारली, वारली-गाव, सह्याद्री, पॉप, कोलाज, लाइम-ग्रिड, पोस्टकार्ड.
+   - AskUserQuestion takes at most four options. Offer the four that suit the topic best (the "Best for" column in `references/graphic-themes.md` helps), always including डार्क, and name the others in the question text so the user can type one.
+   - For a graphic theme, read `references/graphic-themes.md` before building: it has the colors, the graphic files and the layout limits. Where it differs from this file, it wins.
 1. Gather the material first: read any file the user attached, or research the topic (web search) when they give only a topic. Never invent figures; a missing fact becomes a [भरा] placeholder and is mentioned in the reply.
 2. Plan 5–8 slides (default 6) using the structure below. If the source data is ambiguous (garbled numbers, values you derive by subtraction, names transliterated from English), note each one to tell the user.
-3. Build it on the **Design** artifact type (list types, then create from the Design type, title = "<topic> carousel"). One artboard per slide, each **1080×1350**, in a row 80 px apart (x = i × 1160), first one `Main.dc.html`, then `S2-….dc.html`, `S3-…` etc. Add a `title1` note above the row: "Instagram carousel · @swayatta.maharashtra · १०८०×१३५० · डार्क/लाइट" (the chosen theme).
+3. Build it on the **Design** artifact type (list types, then create from the Design type, title = "<topic> carousel"). One artboard per slide, each **1080×1350**, in a row 80 px apart (x = i × 1160), first one `Main.dc.html`, then `S2-….dc.html`, `S3-…` etc. Add a `title1` note above the row: "Instagram carousel · @swayatta.maharashtra · १०८०×१३५० · <theme name>" (the chosen theme's Marathi name).
 4. Send canvas.json + Main first, then one slide per publish.
 5. Fit pass: every slide's content must fit inside 1350 px height (padding 72/80 leaves ~1206 px). Estimate wrapped lines; tighten gaps/padding or a heading size rather than cutting content.
 6. Reply briefly in Marathi: list the slides in one line each, flag any uncertain numbers or spellings, say each slide can be edited by double-click and downloaded as PNG, and offer a caption + hashtags.
 
 ## Theme
 
-Fonts and layout are the same in both themes; only the colors change. Fonts (one Google Fonts link in `<helmet>`): `https://fonts.googleapis.com/css2?family=Khand:wght@500;600;700&family=Mukta:wght@400;600;800&display=swap`. Headings/numbers: **Khand** 600–700. Body: **Mukta**. Card radius 20–24 px.
+Khand and Mukta are used in all nine themes; पोस्टकार्ड adds Kalam for handwriting. The two plain themes below share one layout and differ only in color. The seven graphic themes have their colors in `references/graphic-themes.md`. Fonts (one Google Fonts link in `<helmet>`): `https://fonts.googleapis.com/css2?family=Khand:wght@500;600;700&family=Mukta:wght@400;600;800&display=swap`. Headings: **Khand** 600–700. Body: **Mukta**. Numbers: **Mukta 800**, in every theme, because Khand draws Devanagari digits with Latin shapes (१९६० shows up as 1960). Any digit inside a Khand heading or title also needs `<span style="font-family:Mukta;font-weight:800">` around it. Card radius 20–24 px.
 
 | Role | डार्क (default) | लाइट |
 |---|---|---|
@@ -31,7 +35,7 @@ Fonts and layout are the same in both themes; only the colors change. Fonts (one
 | Text | `#F4EFE8` | `#1A1410` |
 | Secondary text | `#D9D1C7` | `#4A3F36` |
 | Muted labels | `#A89F95` | `#7A6E63` |
-| Accent (saffron) | `#FF8A1F` | `#E0700A` |
+| Accent | `#FF8A1F` | `#E0700A` |
 | Data: मराठी / main series | `#FF8A1F` | `#E0700A` |
 | Data: second related series (e.g. कोकणी) | `#B3360F` | `#9C2D0C` |
 | Data: comparison series (e.g. कन्नड) | `#A79CC9` | `#6F62A8` |
@@ -39,14 +43,17 @@ Fonts and layout are the same in both themes; only the colors change. Fonts (one
 | Cover background badge opacity | `0.14` | `0.14` |
 | Logo disc + ring / silhouette | `#FF8A1F` / `#0B0B0B` | `#E0700A` / `#1A1410` |
 
+### Color rules
+
 - The light accent is a deeper saffron because `#FF8A1F` is too faint on cream for 30 px text.
 - Accent is used for the brand name, kicker labels, the "our side" number, swipe arrows. Wherever this skill says "saffron" below, use the chosen theme's accent.
+- Leave a 5 px gap between the segments of a stacked bar, so neighbouring colors stay distinct.
 - Always add a legend; never rely on hue alone.
-- No emoji, no gradients, no stock photos. The cover's only decoration is the faded logo badge in the background (see Logo); no other circles or shapes.
+- No emoji, no gradients, no stock photos. The cover's only decoration is the faded logo badge in the background (see Logo); no other circles or shapes. The only exception is the supplied illustrations of the graphic themes.
 
 ## Logo — हुतात्मा स्मारक
 
-Every slide carries the Hutatma Smarak badge: a round saffron disc with the solid black silhouette of the Hutatma Chowk statue (two figures, one arm raising the torch, cropped at the waist by the circle) and a thin saffron ring. It is pure vector code, never an embedded image or photo, and it has no text inside. Paste the SVG below as is; for the light theme change the two saffron values (`#FF8A1F`) to the light accent and the silhouette (`#0B0B0B`) to the light logo color. Resize only through `width`/`height` (keep it square). The ring keeps the circle whole in the dark theme, where the black silhouette would otherwise merge into the black background. If the user supplies their own logo file, use theirs instead at the same sizes.
+Every slide carries the Hutatma Smarak badge: a round saffron disc with the solid black silhouette of the Hutatma Chowk statue (two figures, one arm raising the torch, cropped at the waist by the circle) and a thin saffron ring. It is pure vector code, never an embedded image or photo, and it has no text inside. Paste the SVG below as is; for any theme other than डार्क, change the two saffron values (`#FF8A1F`) to that theme's disc color and the silhouette (`#0B0B0B`) to its silhouette color (the "Logo disc + ring / silhouette" row). Resize only through `width`/`height` (keep it square). The ring keeps the circle whole in the dark theme, where the black silhouette would otherwise merge into the black background. If the user supplies their own logo file, use theirs instead at the same sizes.
 
 ```html
 <svg viewBox="0 0 524 524" width="56" height="56" style="flex:none" aria-label="हुतात्मा स्मारक">
@@ -58,7 +65,7 @@ Every slide carries the Hutatma Smarak badge: a round saffron disc with the soli
 
 Placement:
 - **Every slide:** 52×52 px, in the top row immediately left of "स्वायत्त महाराष्ट्र" (wrap both in a flex row, gap 14 px, align center).
-- **Cover:** besides the top-row logo, the badge sits **large and faded in the background**, where a decorative circle would otherwise go: a 900×900 px watermark, bleeding off the right edge. Wrap it in `<div aria-hidden="true" style="position:absolute;right:-280px;top:260px;width:900px;height:900px;opacity:0.14;z-index:0;pointer-events:none">` with the SVG inside, set to `width="900" height="900"` (drop its `aria-label`), give the slide root `position:relative;overflow:hidden`, and give the content blocks `position:relative;z-index:1` so the text sits on top. Keep it faint (opacity 0.12–0.16): it is a watermark, and text must stay fully readable over it. No other large logo on the cover.
+- **Cover:** besides the top-row logo, the badge sits **large and faded in the background**, where a decorative circle would otherwise go: a 900×900 px watermark, bleeding off the right edge. Wrap it in `<div aria-hidden="true" style="position:absolute;right:-280px;top:260px;width:900px;height:900px;opacity:0.14;z-index:0;pointer-events:none">` with the SVG inside, set to `width="900" height="900"` (drop its `aria-label`), give the slide root `position:relative;overflow:hidden`, and give the content blocks `position:relative;z-index:1` so the text sits on top. Keep it faint (opacity 0.12–0.16): it is a watermark, and text must stay fully readable over it. No other large logo on the cover. Graphic themes have no faded badge: their illustration takes its place.
 - **Last slide:** 96×96 px centered above the CTA "तुमचं मत कमेंटमध्ये सांगा".
 
 ## Every slide
@@ -67,11 +74,11 @@ Placement:
 - Top row: left the logo + "स्वायत्त महाराष्ट्र" (Khand 600, 34 px, accent); right page number "२ / ६" (28 px, muted).
 - Kicker (30 px, 600, saffron) above a heading (Khand 700, 72–84 px, line-height 1).
 - Bottom right: "पुढे →" (Khand 600, 36 px, accent) with `margin-top:auto` — except the cover ("स्वाइप करा →") and the last slide.
-- Body text 30–38 px; footnotes 26–28 px muted. Big stat numbers 96–112 px Khand.
+- Body text 30–38 px; footnotes 26–28 px muted. Big stat numbers 84–100 px Mukta 800 (wider than Khand, so check that long numbers fit).
 
 ## Slide structure
 
-1. **कव्हर** — faded background badge (see Logo), small context line (source/year), huge Khand title (≈150 px, second word in saffron), a question hook (72 px), a short saffron rule, a 2–3 line teaser, bottom: topic tags left + "स्वाइप करा →" right. Give the cover an `accent` color tweak.
+1. **कव्हर** — faded background badge (see Logo) or, in a graphic theme, its cover illustration, small context line (source/year), huge Khand title (≈150 px, second word in saffron), a question hook (72 px), a short saffron rule, a 2–3 line teaser, bottom: topic tags left + "स्वाइप करा →" right. Give the cover an `accent` color tweak.
 2. **थोडक्यात उत्तर** — the headline numbers as 3 cards (name left, big saffron number vs smaller comparison number right) + legend + one explanatory line.
 3. **Breakdown** — stacked or horizontal bars with legend and exact % under each bar.
 4–5. **Details** — towns/villages/examples: comparison bars in cards, count cards in a 3-column grid, chip lists for names.
