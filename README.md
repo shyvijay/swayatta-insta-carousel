@@ -13,7 +13,7 @@
 ---
 
 > **मराठीत थोडक्यात:** हा Claude साठीचा एक "skill" आहे. तुम्ही विषय, आकडेवारी किंवा फाइल दिलीत की Claude
-> @swayatta.maharashtra पेजच्या शैलीत (हुतात्मा स्मारक लोगो, काळा-भगवा किंवा क्रीम-भगवा थीम) ५–८ स्लाइड्सचा
+> @swayatta.maharashtra पेजच्या शैलीत (हुतात्मा स्मारक लोगो, ९ थीम) ५–८ स्लाइड्सचा
 > मराठी Instagram कॅरोसेल तयार करतो — स्रोतासह, कोणताही आकडा न रचता.
 
 ## What it does
@@ -21,13 +21,33 @@
 Give Claude a topic, a dataset or a file, and it builds a ready-to-post **1080×1350** Instagram carousel that looks like part of one consistent series:
 
 - **All copy in Marathi**, with Devanagari numerals (१, २, ३…); source titles stay in their original language.
-- **Two themes** — डार्क (black-saffron, the page's default) or लाइट (cream-saffron). Claude asks which one before it starts.
+- **Nine themes** — two plain and seven with illustrations. Claude asks which one before it starts.
 - **Hutatma Smarak badge** on every slide, drawn as pure vector code (no image files), plus a faded watermark on the cover.
 - **Fixed 5–8 slide structure** — cover with a question hook → short answer → breakdown → details → conclusion with source and call to action.
 - **No invented figures.** Missing facts become `[भरा]` placeholders, and ambiguous numbers or spellings are flagged in the reply.
 - Optional **caption + hashtags** in Marathi.
 
 ## Themes
+
+<p>
+  <img src="docs/images/themes.png" alt="Covers of all nine themes">
+</p>
+
+| Theme | Look | Best for |
+|---|---|---|
+| डार्क | black and saffron, the page's default | anything |
+| लाइट | cream and saffron | data, long text |
+| वारली | tarpa circle dance, triangle borders | folk life, Adivasi topics |
+| वारली-गाव | village scene around a blank flag, full frame | questions to the public |
+| सह्याद्री | fort, sunrise, hills | history, places |
+| पॉप | megaphone, speech bubble, dots | rights, demands |
+| कोलाज | torn paper, tape, statue cutout | archive stories |
+| लाइम-ग्रिड | large "म", grid, barcode | data, explainers |
+| पोस्टकार्ड | airmail border, stamps, handwritten letters | comparing places |
+
+The Warli themes are inspired by a living Adivasi art form. Please use them respectfully and credit the style.
+
+### Plain theme palettes
 
 <p>
   <img src="docs/images/palette-dark.svg" alt="Dark palette">
@@ -40,7 +60,7 @@ Give Claude a topic, a dataset or a file, and it builds a ready-to-post **1080×
 |---|---|---|
 | Badge | <img src="docs/images/logo-dark.svg" width="72"> | <img src="docs/images/logo-light.svg" width="72"> |
 
-Fonts: **Khand** (headings, numbers) and **Mukta** (body), loaded from Google Fonts.
+Fonts: **Khand** (headings), **Mukta** (body and numbers) and **Kalam** (postcard letters), loaded from Google Fonts.
 
 ## Slide structure
 
@@ -88,7 +108,7 @@ Make a carousel from the attached CSV on Marathi-medium school enrolment, light 
 ```
 
 Claude will:
-1. Ask the theme (dark / light) if you didn't say.
+1. Ask the theme if you didn't say.
 2. Read your file or research the topic.
 3. Build the slides and tell you about any uncertain numbers or spellings.
 4. Offer a caption with hashtags.
@@ -108,7 +128,10 @@ Claude will:
 │   └── plugin.json
 ├── skills/
 │   └── swayatta-insta-carousel/
-│       └── SKILL.md          # the skill itself
+│       ├── SKILL.md          # the skill itself
+│       ├── references/       # colors and layout limits of the graphic themes
+│       ├── assets/graphics/  # background artwork (SVG)
+│       └── scripts/          # building blocks for the postcard theme
 ├── docs/
 │   ├── INSTALL.md
 │   └── images/               # logo + palette previews used in this README
